@@ -1,8 +1,6 @@
 import { useMemo, useState } from "react";
 import { fleetItems, fleetPreviewKeys } from "../data/content";
 import { useI18n } from "../i18n/I18nContext";
-import { useTheme } from "../lib/ThemeContext";
-import { fleetDarkImages } from "../data/fleetDarkImages";
 import Icon from "./Icon";
 import LocationAutocomplete from "./LocationAutocomplete";
 import { defaultPickupDate, toPickupISO } from "../utils/datetime";
@@ -10,8 +8,8 @@ import { defaultPickupDate, toPickupISO } from "../utils/datetime";
 function VehicleCard({ item, onSearch }) {
   const { t } = useI18n();
   const { key, hoverImage, popular } = item;
-  const { theme } = useTheme();
-  const image = theme === "dark" ? fleetDarkImages[key] || item.image : item.image;
+  // Rezervasyon adımındaki (Hizmet seçin) görsellerin aynısı, her iki temada da.
+  const image = item.image;
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [pickupAt, setPickupAt] = useState(() => toPickupISO(defaultPickupDate()));
@@ -156,9 +154,8 @@ export default function Fleet({ onSearch, imageOverrides, initiallyExpanded = fa
 
   const visibleItems = useMemo(() => {
     if (!showAll) return previewItems;
-    const previewSet = new Set(fleetPreviewKeys);
-    const rest = fleetItems.filter((item) => !previewSet.has(item.key));
-    return [...previewItems, ...rest];
+    // Tam liste, rezervasyon adımındaki sırayla aynı.
+    return fleetItems;
   }, [previewItems, showAll]);
 
   const canToggle = fleetItems.length > previewItems.length;

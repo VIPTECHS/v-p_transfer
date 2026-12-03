@@ -62,8 +62,52 @@ function parseRoute(pathname) {
   return { type: "home" };
 }
 
+function parseBookingFromUrl() {
+  if (typeof window === "undefined") return null;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("book") !== "1") return null;
+
+  const BOOKING_TYPES = ["transfer", "chauffeur", "hourly", "group", "events"];
+  const type = params.get("type");
+  const data = {
+    type: BOOKING_TYPES.includes(type) ? type : "transfer",
+  };
+  // Dış sitelerden (ör. F1 Istanbul Transfer) gelen yolcu/bagaj/gidiş-dönüş bilgisi.
+  const maxPassengers = data.type === "group" ? 50 : 16;
+  const passengers = Math.round(Number(params.get("passengers")));
+  if (Number.isFinite(passengers) && passengers >= 1) {
+    data.passengers = Math.min(maxPassengers, passengers);
+  }
+  const luggage = Math.round(Number(params.get("luggage")));
+  if (params.has("luggage") && Number.isFinite(luggage) && luggage >= 0) {
+    data.luggage = Math.min(50, luggage);
+  }
+  const roundTrip = params.get("roundTrip");
+  if (roundTrip === "1" || roundTrip === "true") data.roundTrip = true;
+  if (params.get("pickupAt")) data.pickupAt = params.get("pickupAt");
+  if (params.get("from")) data.from = params.get("from");
+  if (params.get("to")) data.to = params.get("to");
+  if (params.get("durationHours")) {
+    const h = Number(params.get("durationHours"));
+    if (Number.isFinite(h) && h > 0) data.durationHours = h;
+  }
+  if (params.get("vehicle")) data.vehicle = params.get("vehicle");
+  const fromLng = Number(params.get("fromLng"));
+  const fromLat = Number(params.get("fromLat"));
+  if (params.has("fromLng") && params.has("fromLat") && Number.isFinite(fromLng) && Number.isFinite(fromLat)) {
+    data.fromCoords = { lng: fromLng, lat: fromLat };
+  }
+  const toLng = Number(params.get("toLng"));
+  const toLat = Number(params.get("toLat"));
+  if (params.has("toLng") && params.has("toLat") && Number.isFinite(toLng) && Number.isFinite(toLat)) {
+    data.toCoords = { lng: toLng, lat: toLat };
+  }
+  if (params.get("source")) data.source = params.get("source");
+  return data;
+}
+
 export default function App() {
-  const [bookingData, setBookingData] = useState(null);
+  const [bookingData, setBookingData] = useState(() => parseBookingFromUrl());
   const [route, setRoute] = useState(() =>
     typeof window !== "undefined" ? parseRoute(window.location.pathname) : { type: "home" },
   );

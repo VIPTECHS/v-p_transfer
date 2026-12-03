@@ -83,6 +83,7 @@ html[data-theme="dark"] .rh-map-caption span { color: #a5ada5; }
 html[data-theme="dark"] :is(.location-suggestions,.location-map-popover,.pickup-datetime-popover,.pickup-datetime-popover--portal.rh-calendar-popover) { background: #1b1d1d; color: #efefea; border-color: #464e4a; color-scheme: dark; }
 html[data-theme="dark"] .location-suggestions { box-shadow: 0 15px 45px #0008; }
 html[data-theme="dark"] :is(.location-suggestion,.location-map-result-item) { color: #efefea; }
+html[data-theme="dark"] .location-suggestion { background: #262a28; border-color: #464e4a; }
 html[data-theme="dark"] :is(.location-suggestions-title,.location-suggestion-hint,.location-suggestion-empty,.location-map-hint,.location-map-selection) { color: #b0b8af; }
 html[data-theme="dark"] .location-suggestion:hover,
 html[data-theme="dark"] .location-suggestion:focus-visible { background: #343b33; color: #ffbc40; }
