@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { getNested, interpolate, translations } from "./translations";
 import { OG_LOCALES } from "./locale";
-import { upsertJsonLd } from "./seo";
 
 const I18nContext = createContext(null);
 
@@ -35,18 +34,6 @@ function applyHead(lang, dict) {
   if (dict.seo?.keywords) setMeta('meta[name="keywords"]', "content", dict.seo.keywords);
   document.documentElement.lang = lang;
 
-  const faqItems = dict.faq?.items;
-  if (faqItems) {
-    upsertJsonLd("ld-faq", {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: Object.values(faqItems).map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    });
-  }
 }
 
 export function I18nProvider({ children }) {

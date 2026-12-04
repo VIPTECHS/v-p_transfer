@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { faqKeys } from "../data/content";
 import { PHONE, WHATSAPP_URL } from "../data/content";
 import { useI18n } from "../i18n/I18nContext";
+import { removeJsonLd, upsertJsonLd } from "../i18n/seo";
 import SectionHeading from "./SectionHeading";
 
 function PlusIcon({ open }) {
@@ -16,8 +17,22 @@ function PlusIcon({ open }) {
 }
 
 export default function FAQ({ showHeading = true }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [activeFaq, setActiveFaq] = useState(0);
+
+  // FAQPage schema only where the questions are actually shown.
+  useEffect(() => {
+    upsertJsonLd("ld-faq", {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqKeys.map((key) => ({
+        "@type": "Question",
+        name: t(`faq.items.${key}.q`),
+        acceptedAnswer: { "@type": "Answer", text: t(`faq.items.${key}.a`) },
+      })),
+    });
+    return () => removeJsonLd("ld-faq");
+  }, [lang, t]);
 
   return (
     <section className="section faq" id="help">

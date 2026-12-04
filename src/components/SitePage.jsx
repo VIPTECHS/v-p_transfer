@@ -7,6 +7,7 @@ import {
   absoluteUrl,
   applySitePageSeo,
   injectBreadcrumbLd,
+  injectServiceLd,
   removeJsonLd,
 } from "../i18n/seo";
 
@@ -82,7 +83,13 @@ export default function SitePage({ slug, navigate }) {
       { name: t(`footer.columns.${page.column}.title`), url: pageUrl },
       { name: c.title, url: pageUrl },
     ]);
-    return () => removeJsonLd("ld-breadcrumb");
+    if (page.column === "services") {
+      injectServiceLd({ name: c.title, description: c.intro, url: pageUrl });
+    }
+    return () => {
+      removeJsonLd("ld-breadcrumb");
+      removeJsonLd("ld-service");
+    };
   }, [page, c, lang, t, policyOverride]);
 
   if (!page || !c) {

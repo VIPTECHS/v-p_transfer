@@ -24,6 +24,8 @@ const COLUMN_LINKS = {
   ],
   support: [
     { key: "faq", href: "/yardim", type: "page" },
+    { key: "compare", href: "/istanbul-airport-transfer-comparison", type: "page" },
+    { key: "airports", href: "/istanbul-airport-vs-sabiha-gokcen", type: "page" },
     { key: "cancel", href: "/cancellation-policy", type: "page" },
     { key: "privacy", href: "/privacy-policy", type: "page" },
     { key: "terms", href: "/terms-conditions", type: "page" },

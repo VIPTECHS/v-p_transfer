@@ -24,7 +24,7 @@ export default {
     vipPost: ", nicht nur gut.",
     scrollCue: "Nach unten scrollen",
     title: "Luxusreisen, persönlich organisiert.",
-    subtitle: "Private Chauffeurs, Festpreise und nahtlose Flughafentransfers in über 300 Destinationen.",
+    subtitle: "Private Chauffeurs, Festpreise und nahtlose Flughafentransfers in über 190 Ländern und 700 Flughäfen.",
     ctaBook: "Jetzt buchen",
     ctaFleet: "Flotte entdecken",
     trust: "Vertraut von über 50.000 Reisenden · 26 Jahre Exzellenz",
@@ -384,6 +384,8 @@ export default {
         title: "Support",
         links: {
           faq: "FAQ",
+          compare: "Transferoptionen im Vergleich",
+          airports: "IST oder SAW: Flughafen-Guide",
           cancel: "Stornierungsbedingungen",
           privacy: "Datenschutz",
           terms: "Nutzungsbedingungen",
@@ -479,7 +481,7 @@ export default {
   },
   seo: {
     title: "VIP Transfer | Luxus-Flughafentransfers & Privater Chauffeur",
-    description: "Premium VIP-Flughafentransfers, private Chauffeur-Services und Luxusreisen in über 300 Destinationen. Festpreise, Flugverfolgung, 24/7-Buchung.",
+    description: "VIP-Flughafentransfer in Istanbul (IST & SAW) und über 190 Ländern. Privater Chauffeur, Festpreis, Flugverfolgung und Meet & Greet. 24/7 buchen.",
     ogTitle: "VIP Transfer — Luxus-Flughafentransfers weltweit",
     keywords: "vip transfer, flughafentransfer, luxus chauffeur, privater transfer, istanbul flughafentransfer",
   },

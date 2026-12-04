@@ -513,6 +513,329 @@ const baseSitePages = [
     },
   },
 
+  // ---------------- GUIDES ----------------
+  {
+    slug: "istanbul-airport-transfer-comparison",
+    column: "support",
+    content: {
+      en: {
+        title: "Istanbul Airport Transfer Compared: VIP Transfer vs Taxi vs Havaist vs Uber",
+        intro:
+          "Four ways to get from Istanbul Airport (IST) or Sabiha Gökçen (SAW) into the city — how a pre-booked VIP transfer, a yellow taxi, the Havaist shuttle bus and Uber differ on price certainty, comfort, luggage and waiting.",
+        sections: [
+          {
+            heading: "Quick answer",
+            paragraphs: [
+              "Travelling with family, a group, lots of luggage, on business or arriving late at night? A pre-booked private transfer is the most predictable option. Travelling light on a tight budget? The Havaist shuttle bus is the cheapest. Taxis and Uber sit in between, but their final fare depends on traffic and the route taken.",
+            ],
+          },
+          {
+            heading: "VIP transfer (pre-booked private car)",
+            paragraphs: [
+              "Price: fixed and confirmed at booking — tolls, waiting time for flight delays and luggage are included, so traffic does not change what you pay.",
+              "Pickup: your chauffeur tracks your flight and waits in the arrivals hall with a name sign. No queue, no searching for a ride after a long flight.",
+              "Vehicle: you choose the class in advance — E-Class or S-Class sedans, V-Class vans for up to 6 passengers and Sprinters for groups of up to 16, with space for all luggage.",
+              "Best for: families, groups, business travellers, late-night arrivals and anyone who wants a guaranteed price.",
+            ],
+          },
+          {
+            heading: "Yellow taxi",
+            paragraphs: [
+              "Price: metered, so the final fare depends on traffic, the route and bridge or motorway tolls. Agree on the meter before departure.",
+              "Pickup: from the official taxi rank outside arrivals; at busy times you may wait in a queue.",
+              "Vehicle: standard cars with limited boot space — larger groups often need two taxis.",
+              "Best for: short notice trips for one or two passengers with little luggage.",
+            ],
+          },
+          {
+            heading: "Havaist shuttle bus",
+            paragraphs: [
+              "Price: the lowest per person, paid with an Istanbulkart or card.",
+              "Pickup: from the bus area at the terminal on a fixed timetable, with set stops such as Taksim, Sultanahmet area connections and major hubs.",
+              "Comfort: shared coach; you still need onward transport from the final stop to your hotel, which is hard with heavy luggage or children.",
+              "Best for: solo travellers with light luggage who do not mind extra time and a transfer at the end.",
+            ],
+          },
+          {
+            heading: "Uber",
+            paragraphs: [
+              "In Istanbul, Uber connects you with licensed taxis rather than private drivers, so prices and vehicles are similar to a regular taxi.",
+              "Pickup: you must have mobile data on arrival and meet the car at the pickup point; waiting times vary with demand.",
+              "Best for: travellers who prefer paying through the app and do not need a guaranteed vehicle size.",
+            ],
+          },
+          {
+            heading: "Side-by-side summary",
+            paragraphs: [
+              "Fixed price: VIP transfer — yes · Taxi — no (meter) · Havaist — yes (per person) · Uber — estimate only.",
+              "Meet & greet in arrivals: VIP transfer — yes · Taxi — no · Havaist — no · Uber — no.",
+              "Flight delay handling: VIP transfer — free waiting · Others — you rebook or queue on arrival.",
+              "Door to door: VIP transfer, taxi and Uber — yes · Havaist — no, ends at fixed stops.",
+              "Room for groups and luggage: VIP transfer — vans and Sprinters up to 16 passengers · Others — limited.",
+            ],
+          },
+          {
+            heading: "How to book a VIP transfer",
+            paragraphs: [
+              "Enter your airport, destination, date and passenger count on the booking form to see the fixed price for each vehicle class. Our team is available 24/7 on WhatsApp if you need help choosing.",
+            ],
+          },
+        ],
+      },
+      tr: {
+        title: "İstanbul Havalimanı Transferi Karşılaştırması: VIP Transfer, Taksi, Havaist ve Uber",
+        intro:
+          "İstanbul Havalimanı (IST) veya Sabiha Gökçen'den (SAW) şehre ulaşmanın dört yolu: önceden rezerve edilen VIP transfer, sarı taksi, Havaist servisi ve Uber; fiyat güvencesi, konfor, bagaj ve bekleme açısından nasıl farklılaşır?",
+        sections: [
+          {
+            heading: "Kısa cevap",
+            paragraphs: [
+              "Aileyle, grupla, çok bagajla, iş seyahatinde veya gece geç saatte mi geliyorsunuz? Önceden rezerve edilen özel transfer en öngörülebilir seçenektir. Az bagajla ve kısıtlı bütçeyle mi seyahat ediyorsunuz? En ucuzu Havaist'tir. Taksi ve Uber ikisinin arasında kalır, ancak son ücret trafiğe ve izlenen güzergâha bağlıdır.",
+            ],
+          },
+          {
+            heading: "VIP transfer (önceden rezerve özel araç)",
+            paragraphs: [
+              "Fiyat: rezervasyonda sabitlenir ve onaylanır; köprü-otoyol ücretleri, uçuş rötarında bekleme ve bagaj dahildir. Trafik ödediğiniz tutarı değiştirmez.",
+              "Karşılama: şoförünüz uçuşunuzu takip eder ve geliş salonunda isim tabelasıyla bekler. Uzun bir uçuştan sonra kuyruk ya da araç arama derdi olmaz.",
+              "Araç: sınıfı önceden seçersiniz; E-Class veya S-Class sedan, 6 kişiye kadar V-Class ve 16 kişiye kadar gruplar için Sprinter, tüm bagajınıza yer ile.",
+              "Kimler için: aileler, gruplar, iş seyahati yapanlar, gece gelenler ve fiyat garantisi isteyen herkes.",
+            ],
+          },
+          {
+            heading: "Sarı taksi",
+            paragraphs: [
+              "Fiyat: taksimetreyle hesaplanır; son tutar trafiğe, güzergâha ve köprü-otoyol ücretlerine bağlıdır. Yola çıkmadan taksimetrenin açıldığından emin olun.",
+              "Karşılama: geliş katının dışındaki resmi taksi durağından binilir; yoğun saatlerde sıra beklenebilir.",
+              "Araç: bagaj hacmi sınırlı standart otomobiller; kalabalık gruplar çoğu zaman iki taksiye ihtiyaç duyar.",
+              "Kimler için: az bagajlı bir veya iki kişilik, son dakika yolculukları.",
+            ],
+          },
+          {
+            heading: "Havaist servisi",
+            paragraphs: [
+              "Fiyat: kişi başı en düşük seçenektir; İstanbulkart veya kartla ödenir.",
+              "Kalkış: terminaldeki otobüs alanından, sabit sefer saatleriyle ve Taksim gibi belirli duraklara.",
+              "Konfor: paylaşımlı otobüstür; son duraktan otelinize yine ayrı bir ulaşım gerekir. Ağır bagajla veya çocukla zordur.",
+              "Kimler için: az bagajlı, ek süre ve aktarmayı sorun etmeyen tek kişilik yolcular.",
+            ],
+          },
+          {
+            heading: "Uber",
+            paragraphs: [
+              "İstanbul'da Uber sizi özel sürücülerle değil, lisanslı taksilerle buluşturur; fiyat ve araçlar normal taksiye benzer.",
+              "Karşılama: inişte mobil veriniz olmalı ve aracı alış noktasında bulmanız gerekir; bekleme süresi talebe göre değişir.",
+              "Kimler için: uygulama üzerinden ödemeyi tercih eden ve garantili araç boyutuna ihtiyaç duymayanlar.",
+            ],
+          },
+          {
+            heading: "Yan yana özet",
+            paragraphs: [
+              "Sabit fiyat: VIP transfer — evet · Taksi — hayır (taksimetre) · Havaist — evet (kişi başı) · Uber — yalnızca tahmini.",
+              "Geliş salonunda karşılama: VIP transfer — evet · Taksi, Havaist, Uber — hayır.",
+              "Uçuş rötarı: VIP transfer — ücretsiz bekleme · Diğerleri — inişte yeniden ayarlama veya sıra.",
+              "Kapıdan kapıya: VIP transfer, taksi ve Uber — evet · Havaist — hayır, sabit duraklarda biter.",
+              "Grup ve bagaj kapasitesi: VIP transfer — 16 kişiye kadar van ve Sprinter · Diğerleri — sınırlı.",
+            ],
+          },
+          {
+            heading: "VIP transfer nasıl rezerve edilir?",
+            paragraphs: [
+              "Rezervasyon formuna havalimanını, varış noktasını, tarihi ve yolcu sayısını girerek her araç sınıfının sabit fiyatını görün. Araç seçiminde yardım için ekibimiz WhatsApp'ta 7/24 ulaşılabilir.",
+            ],
+          },
+        ],
+      },
+      de: {
+        title: "Istanbul Flughafentransfer im Vergleich: VIP-Transfer, Taxi, Havaist und Uber",
+        intro:
+          "Vier Wege vom Flughafen Istanbul (IST) oder Sabiha Gökçen (SAW) in die Stadt — wie sich vorgebuchter VIP-Transfer, gelbes Taxi, Havaist-Shuttlebus und Uber bei Preissicherheit, Komfort, Gepäck und Wartezeit unterscheiden.",
+        sections: [
+          {
+            heading: "Die kurze Antwort",
+            paragraphs: [
+              "Reisen Sie mit Familie, in der Gruppe, mit viel Gepäck, geschäftlich oder kommen Sie spät nachts an? Dann ist ein vorgebuchter Privattransfer die verlässlichste Wahl. Mit leichtem Gepäck und kleinem Budget ist der Havaist-Bus am günstigsten. Taxi und Uber liegen dazwischen, doch der Endpreis hängt von Verkehr und Route ab.",
+            ],
+          },
+          {
+            heading: "VIP-Transfer (vorgebuchtes Privatfahrzeug)",
+            paragraphs: [
+              "Preis: bei der Buchung festgelegt und bestätigt — Maut, Wartezeit bei Flugverspätung und Gepäck sind inklusive, der Verkehr ändert den Preis nicht.",
+              "Abholung: Ihr Chauffeur verfolgt Ihren Flug und wartet mit Namensschild in der Ankunftshalle. Keine Warteschlange, keine Suche nach einer Fahrt.",
+              "Fahrzeug: Sie wählen die Klasse im Voraus — E-Klasse oder S-Klasse, V-Klasse für bis zu 6 Personen und Sprinter für Gruppen bis 16 Personen, mit Platz für das gesamte Gepäck.",
+              "Ideal für: Familien, Gruppen, Geschäftsreisende, späte Ankünfte und alle, die einen garantierten Preis möchten.",
+            ],
+          },
+          {
+            heading: "Gelbes Taxi",
+            paragraphs: [
+              "Preis: nach Taxameter, abhängig von Verkehr, Route und Brücken- oder Autobahnmaut. Achten Sie darauf, dass das Taxameter vor der Abfahrt läuft.",
+              "Abholung: am offiziellen Taxistand vor der Ankunftsebene; zu Stoßzeiten mit Warteschlange.",
+              "Fahrzeug: Standardwagen mit begrenztem Kofferraum — größere Gruppen brauchen oft zwei Taxis.",
+              "Ideal für: spontane Fahrten mit ein bis zwei Personen und wenig Gepäck.",
+            ],
+          },
+          {
+            heading: "Havaist-Shuttlebus",
+            paragraphs: [
+              "Preis: pro Person am günstigsten, bezahlt mit Istanbulkart oder Karte.",
+              "Abfahrt: vom Busbereich am Terminal nach festem Fahrplan zu festen Haltestellen wie Taksim.",
+              "Komfort: geteilter Bus; ab der Endhaltestelle brauchen Sie eine weitere Verbindung zum Hotel — mit viel Gepäck oder Kindern umständlich.",
+              "Ideal für: Alleinreisende mit leichtem Gepäck, die zusätzliche Zeit und einen Umstieg in Kauf nehmen.",
+            ],
+          },
+          {
+            heading: "Uber",
+            paragraphs: [
+              "In Istanbul vermittelt Uber lizenzierte Taxis statt privater Fahrer — Preise und Fahrzeuge ähneln daher einem normalen Taxi.",
+              "Abholung: Sie benötigen bei der Ankunft mobile Daten und müssen das Fahrzeug am Abholpunkt finden; die Wartezeit hängt von der Nachfrage ab.",
+              "Ideal für: Reisende, die per App bezahlen möchten und keine garantierte Fahrzeuggröße brauchen.",
+            ],
+          },
+          {
+            heading: "Übersicht im direkten Vergleich",
+            paragraphs: [
+              "Festpreis: VIP-Transfer — ja · Taxi — nein (Taxameter) · Havaist — ja (pro Person) · Uber — nur Schätzung.",
+              "Meet & Greet in der Ankunftshalle: VIP-Transfer — ja · Taxi, Havaist, Uber — nein.",
+              "Flugverspätung: VIP-Transfer — kostenlose Wartezeit · Andere — Neubuchung oder Warteschlange.",
+              "Von Tür zu Tür: VIP-Transfer, Taxi und Uber — ja · Havaist — nein, nur feste Haltestellen.",
+              "Platz für Gruppen und Gepäck: VIP-Transfer — Vans und Sprinter bis 16 Personen · Andere — begrenzt.",
+            ],
+          },
+          {
+            heading: "So buchen Sie einen VIP-Transfer",
+            paragraphs: [
+              "Geben Sie Flughafen, Ziel, Datum und Personenzahl im Buchungsformular ein und sehen Sie den Festpreis für jede Fahrzeugklasse. Unser Team hilft Ihnen rund um die Uhr per WhatsApp.",
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "istanbul-airport-vs-sabiha-gokcen",
+    column: "support",
+    content: {
+      en: {
+        title: "Istanbul Airport (IST) vs Sabiha Gökçen (SAW): Which Airport and Which Transfer?",
+        intro:
+          "Istanbul has two international airports on opposite sides of the Bosphorus. Where you land changes your transfer time, the bridges you cross and the best way into the city.",
+        sections: [
+          {
+            heading: "Where the airports are",
+            paragraphs: [
+              "Istanbul Airport (IST) is on the European side, north of the city near the Black Sea coast. It is the main hub of Turkish Airlines and handles most long-haul flights.",
+              "Sabiha Gökçen Airport (SAW) is on the Asian side, in Pendik. It is the main base of Pegasus Airlines and serves many low-cost and regional flights.",
+            ],
+          },
+          {
+            heading: "Which side is your hotel on?",
+            paragraphs: [
+              "Taksim, Beyoğlu, Sultanahmet, Şişli and Beşiktaş are on the European side — closer by road to IST. Kadıköy, Üsküdar, Ataşehir and Kartal are on the Asian side — closer to SAW.",
+              "Crossing the Bosphorus adds a bridge or tunnel and, at rush hour, significant extra time. When you can choose your flight, land on the same side as your accommodation.",
+            ],
+          },
+          {
+            heading: "Transfer time and traffic",
+            paragraphs: [
+              "Journey times to the city centre vary strongly with traffic: allow more time on weekday mornings and evenings, and on Friday afternoons. A pre-booked transfer at a fixed price removes the cost risk of being stuck in traffic.",
+            ],
+          },
+          {
+            heading: "Meeting your driver",
+            paragraphs: [
+              "At both airports your VIP Transfer chauffeur waits in the arrivals hall with a name sign and tracks your flight, so early or delayed landings are handled automatically.",
+            ],
+          },
+          {
+            heading: "Connecting between IST and SAW",
+            paragraphs: [
+              "If you fly into one airport and out of the other, plan a generous buffer: the road between them crosses the city. A private transfer can take you directly between the two terminals.",
+            ],
+          },
+        ],
+      },
+      tr: {
+        title: "İstanbul Havalimanı (IST) mı, Sabiha Gökçen (SAW) mı? Hangi Havalimanı, Hangi Transfer?",
+        intro:
+          "İstanbul'un Boğaz'ın iki yakasında birer uluslararası havalimanı var. İndiğiniz havalimanı transfer süresini, geçeceğiniz köprüleri ve şehre en iyi ulaşım şeklini değiştirir.",
+        sections: [
+          {
+            heading: "Havalimanları nerede?",
+            paragraphs: [
+              "İstanbul Havalimanı (IST) Avrupa yakasında, şehrin kuzeyinde, Karadeniz kıyısına yakındır. Türk Hava Yolları'nın ana merkezidir ve uzun mesafeli uçuşların çoğunu karşılar.",
+              "Sabiha Gökçen Havalimanı (SAW) Anadolu yakasında, Pendik'tedir. Pegasus'un ana üssüdür ve birçok düşük maliyetli ve bölgesel uçuşa hizmet verir.",
+            ],
+          },
+          {
+            heading: "Oteliniz hangi yakada?",
+            paragraphs: [
+              "Taksim, Beyoğlu, Sultanahmet, Şişli ve Beşiktaş Avrupa yakasındadır; karayoluyla IST'ye daha yakındır. Kadıköy, Üsküdar, Ataşehir ve Kartal Anadolu yakasındadır; SAW'a daha yakındır.",
+              "Boğaz'ı geçmek bir köprü veya tünel ve yoğun saatlerde ciddi ek süre demektir. Uçuşunuzu seçebiliyorsanız konaklayacağınız yakaya inin.",
+            ],
+          },
+          {
+            heading: "Transfer süresi ve trafik",
+            paragraphs: [
+              "Şehir merkezine yolculuk süresi trafiğe göre çok değişir; hafta içi sabah ve akşam saatlerinde ve cuma öğleden sonra ek süre ayırın. Sabit fiyatlı, önceden rezerve edilen transfer trafikte kalmanın maliyet riskini ortadan kaldırır.",
+            ],
+          },
+          {
+            heading: "Şoförünüzle buluşma",
+            paragraphs: [
+              "Her iki havalimanında da VIP Transfer şoförünüz geliş salonunda isim tabelasıyla bekler ve uçuşunuzu takip eder; erken veya rötarlı inişler otomatik olarak karşılanır.",
+            ],
+          },
+          {
+            heading: "IST ile SAW arasında aktarma",
+            paragraphs: [
+              "Bir havalimanına inip diğerinden kalkıyorsanız bol zaman ayırın; iki havalimanı arasındaki yol şehrin içinden geçer. Özel transfer sizi iki terminal arasında doğrudan götürebilir.",
+            ],
+          },
+        ],
+      },
+      de: {
+        title: "Flughafen Istanbul (IST) oder Sabiha Gökçen (SAW): Welcher Flughafen, welcher Transfer?",
+        intro:
+          "Istanbul hat zwei internationale Flughäfen auf beiden Seiten des Bosporus. Wo Sie landen, bestimmt Transferzeit, Brückenquerung und den besten Weg in die Stadt.",
+        sections: [
+          {
+            heading: "Wo liegen die Flughäfen?",
+            paragraphs: [
+              "Der Flughafen Istanbul (IST) liegt auf der europäischen Seite nördlich der Stadt nahe der Schwarzmeerküste. Er ist das Drehkreuz von Turkish Airlines und wickelt die meisten Langstreckenflüge ab.",
+              "Der Flughafen Sabiha Gökçen (SAW) liegt auf der asiatischen Seite in Pendik. Er ist die Hauptbasis von Pegasus Airlines und bedient viele Low-Cost- und Regionalflüge.",
+            ],
+          },
+          {
+            heading: "Auf welcher Seite liegt Ihr Hotel?",
+            paragraphs: [
+              "Taksim, Beyoğlu, Sultanahmet, Şişli und Beşiktaş liegen auf der europäischen Seite — näher an IST. Kadıköy, Üsküdar, Ataşehir und Kartal liegen auf der asiatischen Seite — näher an SAW.",
+              "Die Querung des Bosporus bedeutet eine Brücke oder einen Tunnel und zur Rushhour deutlich mehr Fahrzeit. Wenn Sie den Flug wählen können, landen Sie auf der Seite Ihrer Unterkunft.",
+            ],
+          },
+          {
+            heading: "Fahrzeit und Verkehr",
+            paragraphs: [
+              "Die Fahrzeit ins Zentrum hängt stark vom Verkehr ab: Planen Sie werktags morgens und abends sowie freitagnachmittags mehr Zeit ein. Ein vorgebuchter Transfer zum Festpreis nimmt Ihnen das Kostenrisiko im Stau.",
+            ],
+          },
+          {
+            heading: "Treffen mit Ihrem Chauffeur",
+            paragraphs: [
+              "An beiden Flughäfen wartet Ihr VIP-Transfer-Chauffeur mit Namensschild in der Ankunftshalle und verfolgt Ihren Flug — frühere oder verspätete Landungen werden automatisch berücksichtigt.",
+            ],
+          },
+          {
+            heading: "Umsteigen zwischen IST und SAW",
+            paragraphs: [
+              "Wenn Sie an einem Flughafen landen und vom anderen abfliegen, planen Sie großzügig: Die Strecke führt quer durch die Stadt. Ein Privattransfer bringt Sie direkt von Terminal zu Terminal.",
+            ],
+          },
+        ],
+      },
+    },
+  },
+
   // ---------------- LEGAL ----------------
   {
     slug: "privacy-policy",

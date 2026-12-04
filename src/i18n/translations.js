@@ -33,7 +33,7 @@ export const translations = {
       vipPost: ", not just good.",
       scrollCue: "Scroll down",
       title: "Luxury travel, personally arranged.",
-      subtitle: "Private chauffeurs, fixed fares, and seamless airport transfers across 300+ destinations.",
+      subtitle: "Private chauffeurs, fixed fares, and seamless airport transfers in 190+ countries and 700+ airports.",
       ctaBook: "Book Now",
       ctaFleet: "Explore Fleet",
       trust: "Trusted by 50,000+ travellers · 26 years of excellence",
@@ -393,6 +393,8 @@ export const translations = {
           title: "Support",
           links: {
             faq: "FAQ",
+            compare: "Transfer Options Compared",
+            airports: "IST vs SAW Airport Guide",
             cancel: "Cancellation Policy",
             privacy: "Privacy Policy",
             terms: "Terms of Service",
@@ -488,7 +490,7 @@ export const translations = {
     },
     seo: {
       title: "VIP Transfer | Luxury Airport Transfers & Private Chauffeur",
-      description: "Premium VIP airport transfers, private chauffeur services and luxury travel across 300+ destinations. Fixed fares, flight tracking, 24/7 booking.",
+      description: "VIP airport transfers in Istanbul (IST & SAW) and 190+ countries. Private chauffeur, fixed prices, flight tracking and meet & greet. Book 24/7.",
       ogTitle: "VIP Transfer — Luxury Airport Transfers Worldwide",
       keywords: "vip transfer, airport transfer, luxury chauffeur, private transfer, istanbul airport transfer",
     },
@@ -519,7 +521,7 @@ export const translations = {
       vipPost: "hissedin",
       scrollCue: "Aşağı kaydırın",
       title: "Lüks seyahat, kişisel olarak planlanır.",
-      subtitle: "300'den fazla destinasyonda özel şoförler, sabit fiyatlar ve sorunsuz havalimanı transferleri.",
+      subtitle: "190+ ülke ve 700+ havalimanında özel şoförler, sabit fiyatlar ve sorunsuz havalimanı transferleri.",
       ctaBook: "Rezervasyon Yap",
       ctaFleet: "Filoyu Keşfet",
       trust: "50.000+ yolcu tarafından tercih ediliyor · 26 yıllık deneyim",
@@ -879,6 +881,8 @@ export const translations = {
           title: "Destek",
           links: {
             faq: "SSS",
+            compare: "Transfer Seçenekleri Karşılaştırması",
+            airports: "IST mi SAW mı? Havalimanı Rehberi",
             cancel: "İptal Koşulları",
             privacy: "Gizlilik Politikası",
             terms: "Hizmet Koşulları",
@@ -974,7 +978,7 @@ export const translations = {
     },
     seo: {
       title: "VIP Transfer | Lüks Havalimanı Transferi & Özel Şoför",
-      description: "Premium VIP havalimanı transferi, özel şoförlü araç ve 300+ destinasyonda lüks seyahat. Sabit fiyat, uçuş takibi, 7/24 rezervasyon.",
+      description: "İstanbul Havalimanı ve Sabiha Gökçen başta olmak üzere 190+ ülkede VIP transfer. Özel şoför, sabit fiyat, uçuş takibi ve karşılama. 7/24 rezervasyon.",
       ogTitle: "VIP Transfer — Dünya Çapında Lüks Havalimanı Transferi",
       keywords: "vip transfer, havalimanı transfer, lüks şoför, özel transfer, istanbul havalimanı transfer, antalya vip transfer",
     },

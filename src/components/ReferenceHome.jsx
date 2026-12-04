@@ -25,7 +25,7 @@ import "./reference-home.css";
 const COPY = {
   tr: {
     airport: "Havalimanı transferi", city: "Şehirler arası", hourly: "Saatlik şoför", help: "Yardım", business: "Kurumsal", book: "Rezervasyon", menu: "Menüyü aç",
-    title: "Dünyanın her yerinde güvenilir havalimanı transferi", subtitle: "Yolculuğunuz nerede başlarsa başlasın, transferiniz hazır.", promises: "Sabit fiyat · Özel araç · Profesyonel şoför", support: "7/24 yanınızdayız", supportNote: "Rezervasyondan varışa kadar",
+    title: "İstanbul ve dünya genelinde VIP havalimanı transferi", subtitle: "Yolculuğunuz nerede başlarsa başlasın, transferiniz hazır.", promises: "Sabit fiyat · Özel araç · Profesyonel şoför", support: "7/24 yanınızdayız", supportNote: "Rezervasyondan varışa kadar",
     processEyebrow: "Rezervasyondan varışa", process: "Nasıl çalışır?", processSub: "Birkaç kolay adım. Daha rahat bir yolculuk.",
     steps: [["1. Transferinizi seçin", "Rotanızı ve aracınızı seçin, bilgilerinizi ekleyin ve rezervasyonunuzu tamamlayın."], ["2. Şoförünüzle buluşun", "Karşılama noktasında şoförünüzle buluşun. Bagajınızı bize bırakın."], ["3. Yolculuğun keyfini çıkarın", "Arkanıza yaslanın. Gideceğiniz yere kadar konforun tadını çıkarın."]],
     services: "Hizmetlerimiz", details: "Detaylar", servicesItems: [["Havalimanı transferi", "Yolculuğun ilk ve son adımında konforlu, özel transfer."], ["Profesyonel şoförler", "Deneyimli şoförlerimizle güvenli ve özenli bir yolculuk."], ["Saatlik şoför hizmeti", "İş veya tatil planlarınıza uyum sağlayan esnek hizmet."], ["Şehirler arası transfer", "İki şehir arasında, kapınızdan gideceğiniz yere kadar."]],
@@ -36,7 +36,7 @@ const COPY = {
   },
   en: {
     airport: "Airport ride", city: "City rides", hourly: "Hourly service", help: "Help", business: "Business", book: "Book a ride", menu: "Open menu",
-    title: "Your reliable worldwide airport transfers", subtitle: "Wherever your journey begins, your ride is ready.", promises: "Fixed price · Private vehicle · Professional drivers", support: "Here for you, 24/7", supportNote: "From booking to arrival",
+    title: "VIP airport transfers in Istanbul and worldwide", subtitle: "Wherever your journey begins, your ride is ready.", promises: "Fixed price · Private vehicle · Professional drivers", support: "Here for you, 24/7", supportNote: "From booking to arrival",
     processEyebrow: "From booking to arrival", process: "How it works", processSub: "A few simple steps. A smoother journey.",
     steps: [["1. Book your ride", "Choose your route and vehicle, add your details and receive your booking confirmation."], ["2. Meet your driver", "Find your driver at the meeting point and let them take care of your luggage."], ["3. Enjoy your journey", "Settle in and enjoy a comfortable ride, all the way to your destination."]],
     services: "Core services", details: "Details", servicesItems: [["Airport transfers", "A comfortable private ride at the beginning and end of your trip."], ["Professional drivers", "Experienced chauffeurs. Thoughtful service. A relaxed journey."], ["Chauffeur by the hour", "A flexible chauffeur service for your business or leisure plans."], ["City rides", "From one city to the next, with door-to-door comfort."]],
@@ -47,7 +47,7 @@ const COPY = {
   },
   de: {
     airport: "Flughafentransfer", city: "Städtefahrten", hourly: "Stundenservice", help: "Hilfe", business: "Geschäftskunden", book: "Fahrt buchen", menu: "Menü öffnen",
-    title: "Ihr zuverlässiger Flughafentransfer weltweit", subtitle: "Wo Ihre Reise auch beginnt, Ihr Transfer steht bereit.", promises: "Festpreis · Privates Fahrzeug · Professionelle Chauffeure", support: "Rund um die Uhr für Sie da", supportNote: "Von der Buchung bis zur Ankunft",
+    title: "VIP-Flughafentransfer in Istanbul und weltweit", subtitle: "Wo Ihre Reise auch beginnt, Ihr Transfer steht bereit.", promises: "Festpreis · Privates Fahrzeug · Professionelle Chauffeure", support: "Rund um die Uhr für Sie da", supportNote: "Von der Buchung bis zur Ankunft",
     processEyebrow: "Von der Buchung bis zur Ankunft", process: "So funktioniert es", processSub: "Wenige Schritte. Eine entspannte Reise.",
     steps: [["1. Fahrt buchen", "Wählen Sie Ihre Route und Ihr Fahrzeug und schließen Sie Ihre Buchung ab."], ["2. Chauffeur treffen", "Ihr Chauffeur erwartet Sie am Treffpunkt und kümmert sich um Ihr Gepäck."], ["3. Reise genießen", "Lehnen Sie sich zurück und genießen Sie die Fahrt bis zu Ihrem Ziel."]],
     services: "Unsere Leistungen", details: "Details", servicesItems: [["Flughafentransfers", "Komfortable Privattransfers für den Anfang und das Ende Ihrer Reise."], ["Professionelle Chauffeure", "Erfahrene Fahrer und aufmerksamer Service für Ihre Reise."], ["Chauffeur nach Stunden", "Flexibler Service für Ihre Geschäfts- oder Urlaubspläne."], ["Städtefahrten", "Von einer Stadt zur nächsten, bequem von Tür zu Tür."]],
