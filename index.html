@@ -76,13 +76,14 @@
     <script>
       (function () {
         var path = location.pathname.replace(/\/(tr|en|de)(?=\/|$)/, "");
-        var href = "/images/home-hero-maybach.jpg";
-        var existing = document.querySelector('link[rel="preload"][as="image"][href="' + href + '"]');
+        var existing = document.querySelector('link[rel="preload"][as="image"][imagesrcset*="home-hero-maybach"]');
         if ((path === "" || path === "/") && !existing) {
           var link = document.createElement("link");
           link.rel = "preload";
           link.as = "image";
-          link.href = href;
+          link.href = "/images/home-hero-maybach-1920.webp";
+          link.setAttribute("imagesrcset", [768, 1280, 1920, 2560].map(function (w) { return "/images/home-hero-maybach-" + w + ".webp " + w + "w"; }).join(", "));
+          link.setAttribute("imagesizes", "(max-width: 639px) 320vw, 100vw");
           link.fetchPriority = "high";
           document.head.appendChild(link);
         }

@@ -96,6 +96,12 @@ function JourneyIllustration({ step }) {
   );
 }
 
+// Responsive WebP hero (the 5442px source JPG was ~3 MB). Keep in sync with
+// the preload hint in index.html.
+const HERO_SRC = "/images/home-hero-maybach-1920.webp";
+const HERO_SRCSET = [768, 1280, 1920, 2560].map((w) => `/images/home-hero-maybach-${w}.webp ${w}w`).join(", ");
+const HERO_SIZES = "(max-width: 639px) 320vw, 100vw";
+
 export default function ReferenceHome({ onSearch, navigate }) {
   const { lang, t } = useI18n();
   const copy = COPY[lang] || COPY.en;
@@ -108,7 +114,7 @@ export default function ReferenceHome({ onSearch, navigate }) {
   return (
     <div className="rh-page">
       <section className="rh-hero" id="home">
-        <img className="rh-hero-image" src="/images/home-hero-maybach.jpg" alt="" fetchPriority="high" />
+        <img className="rh-hero-image" src={HERO_SRC} srcSet={HERO_SRCSET} sizes={HERO_SIZES} alt="" fetchPriority="high" />
         <header className="rh-header rh-container">
           <a className="rh-brand" href="#top" aria-label="VIP Transfer"><img src="/images/viptransfer-logo.png" alt="VIP Transfer" /></a>
           <nav id="rh-mobile-nav" className={`rh-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
