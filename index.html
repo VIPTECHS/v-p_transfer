@@ -76,11 +76,13 @@
     <script>
       (function () {
         var path = location.pathname.replace(/\/(tr|en|de)(?=\/|$)/, "");
-        if (path === "" || path === "/") {
+        var href = "/images/home-hero-maybach.jpg";
+        var existing = document.querySelector('link[rel="preload"][as="image"][href="' + href + '"]');
+        if ((path === "" || path === "/") && !existing) {
           var link = document.createElement("link");
           link.rel = "preload";
           link.as = "image";
-          link.href = "/images/home-hero-maybach.jpg";
+          link.href = href;
           link.fetchPriority = "high";
           document.head.appendChild(link);
         }

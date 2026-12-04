@@ -14,6 +14,7 @@ import StatsStrip from "./StatsStrip";
 import Footer from "./Footer";
 import WhatsAppCTA from "./WhatsAppCTA";
 import { useI18n } from "../i18n/I18nContext";
+import { localizePath } from "../i18n/locale";
 import { PHONE, PHONE_DISPLAY, EMAIL, APP_STORE_URL, GOOGLE_PLAY_URL, WHATSAPP_URL, INSTAGRAM_URL, FACEBOOK_URL } from "../data/content";
 import { landingPages, getLandingPagePath } from "../data/landingPages";
 import { FLEET_SPECS } from "../utils/fleetSpecs";
@@ -112,10 +113,10 @@ export default function ReferenceHome({ onSearch, navigate }) {
           <a className="rh-brand" href="#top" aria-label="VIP Transfer"><img src="/images/viptransfer-logo.png" alt="VIP Transfer" /></a>
           <nav id="rh-mobile-nav" className={`rh-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
             <a className="is-active" href="#booking" onClick={() => setMenuOpen(false)}>{copy.airport}</a>
-            <a href="/intercity-routes" onClick={(event) => go(event, "/intercity-routes")}>{copy.city}</a>
-            <a href="/istanbul-chauffeur-service" onClick={(event) => go(event, "/istanbul-chauffeur-service")}>{copy.hourly}</a>
-            <a href="/yardim" onClick={(event) => go(event, "/yardim")}>{copy.help}</a>
-            <details className="rh-dropdown"><summary>{copy.business} <span>⌄</span></summary><div><a href="#corporate" onClick={() => setMenuOpen(false)}>{copy.links[0]}</a><a href="#blog" onClick={() => setMenuOpen(false)}>Blog</a><a href="/medyada-biz" onClick={(event) => go(event, "/medyada-biz")}>{t("nav.media")}</a><a href="#contact" onClick={() => setMenuOpen(false)}>{t("footer.columns.corporate.links.contact")}</a><a href="/partner-application" onClick={(event) => go(event, "/partner-application")}>{t("contact.agency.cta")}</a><a href="/corporate-accounts" onClick={(event) => go(event, "/corporate-accounts")}>{copy.business}</a><a href="/travel-partners" onClick={(event) => go(event, "/travel-partners")}>{copy.links[1]}</a><a href="/transporter-application" onClick={(event) => go(event, "/transporter-application")}>{copy.links[2]}</a></div></details>
+            <a href={localizePath("/intercity-routes", lang)} onClick={(event) => go(event, localizePath("/intercity-routes", lang))}>{copy.city}</a>
+            <a href={localizePath("/istanbul-chauffeur-service", lang)} onClick={(event) => go(event, localizePath("/istanbul-chauffeur-service", lang))}>{copy.hourly}</a>
+            <a href={localizePath("/yardim", lang)} onClick={(event) => go(event, localizePath("/yardim", lang))}>{copy.help}</a>
+            <details className="rh-dropdown"><summary>{copy.business} <span>⌄</span></summary><div><a href="#corporate" onClick={() => setMenuOpen(false)}>{copy.links[0]}</a><a href="#blog" onClick={() => setMenuOpen(false)}>Blog</a><a href={localizePath("/medyada-biz", lang)} onClick={(event) => go(event, localizePath("/medyada-biz", lang))}>{t("nav.media")}</a><a href="#contact" onClick={() => setMenuOpen(false)}>{t("footer.columns.corporate.links.contact")}</a><a href={localizePath("/partner-application", lang)} onClick={(event) => go(event, localizePath("/partner-application", lang))}>{t("contact.agency.cta")}</a><a href={localizePath("/corporate-accounts", lang)} onClick={(event) => go(event, localizePath("/corporate-accounts", lang))}>{copy.business}</a><a href={localizePath("/travel-partners", lang)} onClick={(event) => go(event, localizePath("/travel-partners", lang))}>{copy.links[1]}</a><a href={localizePath("/transporter-application", lang)} onClick={(event) => go(event, localizePath("/transporter-application", lang))}>{copy.links[2]}</a></div></details>
           </nav>
           <div className="rh-header-actions"><ThemeToggle /><details className="rh-dropdown rh-language"><summary><Globe2 size={16} /> {lang.toUpperCase()} <span>⌄</span></summary><div><LanguageSwitcher /></div></details><button type="button" className="rh-header-book" onClick={() => onSearch({ type: "transfer" })}><UserRound size={16} />{copy.book}</button><button type="button" className="rh-menu" aria-label={copy.menu} aria-expanded={menuOpen} aria-controls="rh-mobile-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button></div>
         </header>

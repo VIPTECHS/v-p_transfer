@@ -5,6 +5,7 @@ import {
   APP_STORE_URL, GOOGLE_PLAY_URL, PATENT_VIP_URL,
 } from "../data/content";
 import { useI18n } from "../i18n/I18nContext";
+import { localizePath } from "../i18n/locale";
 
 const COLUMN_LINKS = {
   services: [
@@ -176,7 +177,7 @@ export default function Footer({ navigate }) {
     if (type === "hash") {
       if (!navigate) return;
       event.preventDefault();
-      navigate(`/${lang}/`);
+      navigate(localizePath("/", lang));
       requestAnimationFrame(() => {
         document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -184,18 +185,18 @@ export default function Footer({ navigate }) {
     }
     if (!navigate) return;
     event.preventDefault();
-    navigate(href);
+    navigate(localizePath(href, lang));
   };
 
   const goHome = (event) => {
     if (!navigate) return;
     event.preventDefault();
-    navigate(`/${lang}/`);
+    navigate(localizePath("/", lang));
   };
 
   const goPartners = (event) => {
     event.preventDefault();
-    if (navigate) navigate("/transporter-application");
+    if (navigate) navigate(localizePath("/transporter-application", lang));
   };
 
   return (
@@ -208,7 +209,7 @@ export default function Footer({ navigate }) {
             </span>
             <h2>{t("footer.partner.title")}</h2>
             <p>{t("footer.partner.text")}</p>
-            <a className="footer-partner-cta" href="/transporter-application" onClick={goPartners}>
+            <a className="footer-partner-cta" href={localizePath("/transporter-application", lang)} onClick={goPartners}>
               {t("footer.partner.cta")}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
@@ -239,7 +240,7 @@ export default function Footer({ navigate }) {
 
       <div className="footer-main">
         <div className="footer-brand">
-          <a className="footer-brand-link" href={`/${lang}/`} onClick={goHome}>
+          <a className="footer-brand-link" href={localizePath("/", lang)} onClick={goHome}>
             <img src="/images/viptransfer-logo.png" alt={t("brand.alt")} />
           </a>
           <p>{t("footer.tagline")}</p>
@@ -266,7 +267,7 @@ export default function Footer({ navigate }) {
             {COLUMN_LINKS[column].map((link) => (
               <a
                 key={link.key}
-                href={link.type === "hash" ? `/${lang}/${link.href}` : link.href}
+                href={link.type === "hash" ? `${localizePath("/", lang)}${link.href}` : localizePath(link.href, lang)}
                 onClick={goTo(link.href, link.type)}
               >
                 {t(`footer.columns.${column}.links.${link.key}`)}

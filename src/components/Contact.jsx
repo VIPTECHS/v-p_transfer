@@ -1,5 +1,6 @@
 import { EMAIL, PHONE, PHONE_DISPLAY, WHATSAPP_URL } from "../data/content";
 import { useI18n } from "../i18n/I18nContext";
+import { localizePath } from "../i18n/locale";
 
 function PinIcon() {
   return (
@@ -29,7 +30,7 @@ function WhatsAppIcon() {
 }
 
 export default function Contact() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const offices = [
     { key: "istanbul", hasCompany: true },
@@ -108,7 +109,7 @@ export default function Contact() {
             <h3>{t("contact.agency.title")}</h3>
             <p>{t("contact.agency.text")}</p>
           </div>
-          <a className="agency-band-cta" href="/partner-application">
+          <a className="agency-band-cta" href={localizePath("/partner-application", lang)}>
             {t("contact.agency.cta")}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />

@@ -15,12 +15,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, "..", "dist");
 const PORT = 5099;
 
-// --client-routes: only snapshot routes the server would otherwise answer with
-// the bare SPA shell (localized homes, blog, deneyim, help pages). Landing and
-// custom pages are rendered from the database by the server, so they are left
-// alone, and sitemap/robots generation is skipped (the server builds those).
-const CLIENT_ROUTES_ONLY = process.argv.includes("--client-routes");
-const CLIENT_ROUTE_RE = /^\/(?:(?:tr|en|de)\/)?(?:(?:blog\/[a-z0-9-]+|yardim|medyada-biz|deneyim)\/?)?$/i;
+// --no-sitemap: used by the Docker build. Every public route is snapshotted, but
+// sitemap.xml/robots.txt are left as shipped in public/ because the server
+// merges database pages into the sitemap at request time.
+const SKIP_SITEMAP = process.argv.includes("--no-sitemap");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -119,9 +117,7 @@ async function run() {
     args: ["--no-sandbox", "--disable-setuid-sandbox"],
   });
 
-  const targets = CLIENT_ROUTES_ONLY
-    ? PRERENDER_TARGETS.filter((target) => CLIENT_ROUTE_RE.test(target.route))
-    : PRERENDER_TARGETS;
+  const targets = PRERENDER_TARGETS;
 
   try {
     for (const target of targets) {
@@ -153,7 +149,16 @@ async function run() {
       await page.waitForSelector("section#home, .blogpost, .landing-page, .sv-page", { timeout: 15000 }).catch(() => {});
       await new Promise((r) => setTimeout(r, 800));
 
-      const html = await page.evaluate(() => "<!doctype html>\n" + document.documentElement.outerHTML);
+      const html = await page.evaluate(() => {
+        // Drop duplicate preload hints added both by the inline head script and at runtime.
+        const seen = new Set();
+        document.querySelectorAll('link[rel="preload"]').forEach((el) => {
+          const key = `${el.getAttribute("as")}|${el.getAttribute("href")}`;
+          if (seen.has(key)) el.remove();
+          else seen.add(key);
+        });
+        return "<!doctype html>\n" + document.documentElement.outerHTML;
+      });
 
       const outPath = path.join(DIST, target.out);
       await mkdir(path.dirname(outPath), { recursive: true });
@@ -162,7 +167,7 @@ async function run() {
       await page.close();
     }
 
-    if (CLIENT_ROUTES_ONLY) return;
+    if (SKIP_SITEMAP) return;
 
     const sitemap = buildSitemapXml(PRERENDER_TARGETS);
     await writeFile(path.join(DIST, "sitemap.xml"), sitemap, "utf-8");

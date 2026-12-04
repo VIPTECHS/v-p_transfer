@@ -26,7 +26,13 @@ function setMeta(selector, attr, value) {
 }
 
 function applyHead(lang, dict) {
-  setMeta('meta[property="og:locale"]', "content", OG_LOCALES[lang] || OG_LOCALES.en);
+  const ogLocale = OG_LOCALES[lang] || OG_LOCALES.en;
+  setMeta('meta[property="og:locale"]', "content", ogLocale);
+  const alternates = Object.values(OG_LOCALES).filter((locale) => locale !== ogLocale);
+  document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((el, i) => {
+    if (alternates[i]) el.setAttribute("content", alternates[i]);
+  });
+  if (dict.seo?.keywords) setMeta('meta[name="keywords"]', "content", dict.seo.keywords);
   document.documentElement.lang = lang;
 
   const faqItems = dict.faq?.items;

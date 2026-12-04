@@ -418,7 +418,9 @@ if (serveFrontend && existsSync(distPath)) {
     res.type("text/plain").send("User-agent: *\nDisallow: /\n");
   });
 
-  app.use(express.static(distPath, { fallthrough: true, index: false }));
+  // redirect:false — prerendered pages live in dist/<route>/index.html; without
+  // it express.static would 301 /blog/x to /blog/x/, contradicting the canonical.
+  app.use(express.static(distPath, { fallthrough: true, index: false, redirect: false }));
 
   // Parse an optional /en|/de language prefix + single-segment slug candidate
   // for DB-backed custom pages. Returns null for nested or non-matching paths.
@@ -447,11 +449,10 @@ if (serveFrontend && existsSync(distPath)) {
     }
 
     const htmlPath = resolvePrerenderedHtml(distPath, urlPath);
-    if (existsSync(htmlPath)) {
-      return res.sendFile(htmlPath);
-    }
+    const hasSnapshot = existsSync(htmlPath);
 
     // DB-backed custom page: render full SEO HTML so crawlers see the content.
+    // Checked before build-time snapshots so admin edits win over the static copy.
     const candidate = parseCustomPagePath(urlPath);
     if (candidate) {
       try {
@@ -468,7 +469,7 @@ if (serveFrontend && existsSync(distPath)) {
         // Slug exists but not in this language: no duplicate/foreign-language
         // content for crawlers. The SPA shell still boots so the in-app
         // language switcher keeps working.
-        if (pages.some((p) => p.slug === candidate.slug || Object.values(populatedSlugs(p)).includes(candidate.slug))) {
+        if (!hasSnapshot && pages.some((p) => p.slug === candidate.slug || Object.values(populatedSlugs(p)).includes(candidate.slug))) {
           return res.status(404).sendFile(appShellPath());
         }
       } catch (error) {
@@ -476,10 +477,12 @@ if (serveFrontend && existsSync(distPath)) {
       }
     }
 
+    if (hasSnapshot) return res.sendFile(htmlPath);
+
     // Client-only routes + home keep returning 200; anything else is a real
     // 404 (the SPA shell still boots so the user sees the in-app 404 view).
     if (!path.extname(urlPath)) {
-      const knownClientRoute = /^\/(?:(?:en|de)\/)?(?:blog\/[a-z0-9-]+|(?:yardim|medyada-biz|deneyim))\/?$/i.test(urlPath)
+      const knownClientRoute = /^\/(?:(?:en|de)\/)?(?:blog\/[a-z0-9-]+|(?:yardim|medyada-biz|deneyim|partner-application|transporter-application))\/?$/i.test(urlPath)
         || /^\/(?:(?:en|de)\/)?$/.test(urlPath);
       // dist/index.html is the prerendered Turkish homepage; other routes get
       // the clean shell so they never carry the homepage's title/canonical.

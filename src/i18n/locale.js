@@ -13,3 +13,10 @@ export function detectBrowserLang() {
   if (code.startsWith("de")) return "de";
   return "en";
 }
+
+// Prefix an internal path with the active language. Turkish URLs are unprefixed.
+export function localizePath(path, lang) {
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  if (!lang || lang === "tr") return clean;
+  return clean === "/" ? `/${lang}/` : `/${lang}${clean}`;
+}
