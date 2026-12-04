@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { fleetItems, fleetPreviewKeys } from "../data/content";
 import { useI18n } from "../i18n/I18nContext";
+import { useTheme } from "../lib/ThemeContext";
+import { fleetCutoutImage } from "../data/fleetDarkImages";
 import Icon from "./Icon";
 import LocationAutocomplete from "./LocationAutocomplete";
 import { defaultPickupDate, toPickupISO } from "../utils/datetime";
@@ -8,8 +10,9 @@ import { defaultPickupDate, toPickupISO } from "../utils/datetime";
 function VehicleCard({ item, onSearch }) {
   const { t } = useI18n();
   const { key, hoverImage, popular } = item;
-  // Rezervasyon adımındaki (Hizmet seçin) görsellerin aynısı, her iki temada da.
-  const image = item.image;
+  const { theme } = useTheme();
+  // Dekupe araç görselleri; rezervasyon adımında (Hizmet seçin) da aynıları kullanılıyor.
+  const image = item.imageOverride || fleetCutoutImage(key, theme, item.image);
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [pickupAt, setPickupAt] = useState(() => toPickupISO(defaultPickupDate()));
@@ -199,7 +202,7 @@ export default function Fleet({ onSearch, imageOverrides, initiallyExpanded = fa
       </div>
       <div className={`fleet-grid${showAll ? " fleet-grid--all" : " fleet-grid--preview"}`}>
         {visibleItems.map((item) => (
-          <VehicleCard key={item.key} item={imageOverrides?.[item.key] ? { ...item, image: imageOverrides[item.key] } : item} onSearch={onSearch} />
+          <VehicleCard key={item.key} item={imageOverrides?.[item.key] ? { ...item, imageOverride: imageOverrides[item.key] } : item} onSearch={onSearch} />
         ))}
       </div>
     </section>

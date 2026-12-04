@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useI18n } from "../../i18n/I18nContext";
 import { fleetItems } from "../../data/content";
+import { fleetCutoutImage } from "../../data/fleetDarkImages";
+import { useTheme } from "../../lib/ThemeContext";
 import TripSidebar from "./TripSidebar";
 import AddStopsModal from "./AddStopsModal";
 
@@ -11,6 +13,7 @@ export default function ServiceSelection({
   onEdit,
 }) {
   const { t } = useI18n();
+  const { theme } = useTheme();
   const [showStopsModal, setShowStopsModal] = useState(false);
 
   const { tripData, selectedVehicle, passengers, luggage, childSeat, stops } = state;
@@ -56,7 +59,7 @@ export default function ServiceSelection({
                 className={`bw-vehicle-row ${active ? "bw-vehicle-row--active" : ""}`}
                 onClick={() => dispatch({ type: "SET_VEHICLE", payload: item.key })}
               >
-                <img src={item.image} alt={info.name} loading="lazy" className="bw-vehicle-row-img" />
+                <img src={fleetCutoutImage(item.key, theme, item.image)} alt={info.name} loading="lazy" className="bw-vehicle-row-img bw-vehicle-row-img--cutout" />
                 <div className="bw-vehicle-row-info">
                   <strong>{info.name}</strong>
                   <span className="bw-vehicle-row-caps">
