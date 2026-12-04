@@ -10,3 +10,21 @@ export const fleetDarkImages = {
   sprinterUltraLux: "/images/fleet/transfeero/minibus.avif",
   maybach: "/images/fleet/maybach-dark-catalog-v2.png",
 };
+
+// Studio cutouts used on light appearance.
+export const fleetLightImages = {
+  eClass: "/images/fleet/e-class.png",
+  sClass: "/images/fleet/s-class.png",
+  maybach: "/images/fleet/maybach.png",
+  vClassStandard: "/images/fleet/v-class-standard.png",
+  vClassLux: "/images/fleet/v-class-lux.png",
+  vClassUltraLux: "/images/fleet/v-class-ultra-lux.png",
+  sprinterStandard: "/images/fleet/sprinter-standard.png",
+  sprinterUltraLux: "/images/fleet/sprinter-ultra-lux.png",
+};
+
+// Vehicle cutout shown on the home fleet and the booking service step.
+export function fleetCutoutImage(key, theme, fallback) {
+  const map = theme === "dark" ? fleetDarkImages : fleetLightImages;
+  return map[key] || fallback;
+}

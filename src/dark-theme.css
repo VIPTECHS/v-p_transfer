@@ -120,6 +120,7 @@ html[data-theme="dark"] .public-ui :is(.bw-sidebar,.bw-content,.bw-trip-card,.bw
 html[data-theme="dark"] .public-ui :is(.bw-title,.bw-content h2,.bw-content h3,.bw-page-title,.bw-section-title,.bw-breadcrumb-btn--active) { color: #f7f7f1; }
 html[data-theme="dark"] .public-ui :is(.bw-bottom-bar,.bw-sticky-bar) { background: #111313f5; border-color: #303535; }
 html[data-theme="dark"] .public-ui :is(.bw-trip-tabs,.bw-vehicle-row-img) { background: #292e29; }
+html[data-theme="dark"] .public-ui .bw-vehicle-row-img--cutout { background: radial-gradient(ellipse at 50% 70%, rgba(255,255,255,.07), transparent 65%); }
 html[data-theme="dark"] .public-ui .bw-trip-tabs button { color: #b9c2b8; }
 html[data-theme="dark"] .public-ui .bw-trip-tabs button.active { background: #f5f5ef; color: #171715; }
 html[data-theme="dark"] .public-ui :is(.bw-vehicle-row--selected,.bw-vehicle-row.selected,.bw-vehicle-row--active) { background: #332c1c; border-color: #ffbc40; }
