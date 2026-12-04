@@ -430,6 +430,11 @@ if (serveFrontend && existsSync(distPath)) {
     return { lang: m[1] || "tr", slug: m[2].toLowerCase() };
   };
 
+  const appShellPath = () => {
+    const shell = path.join(distPath, "app-shell.html");
+    return existsSync(shell) ? shell : path.join(distPath, "index.html");
+  };
+
   app.get("/{*splat}", async (req, res, next) => {
     const urlPath = req.path;
 
@@ -455,10 +460,7 @@ if (serveFrontend && existsSync(distPath)) {
         if (match?.redirectTo) return res.redirect(301, match.redirectTo);
         if (match) {
           const { page, translations } = match;
-          const shellPath = existsSync(path.join(distPath, "app-shell.html"))
-            ? path.join(distPath, "app-shell.html")
-            : path.join(distPath, "index.html");
-          const shell = readFileSync(shellPath, "utf-8");
+          const shell = readFileSync(appShellPath(), "utf-8");
           const html = renderCustomPageHtml(shell, { ...page, translations }, candidate.lang);
           res.set("Content-Type", "text/html; charset=utf-8");
           return res.send(html);
@@ -467,7 +469,7 @@ if (serveFrontend && existsSync(distPath)) {
         // content for crawlers. The SPA shell still boots so the in-app
         // language switcher keeps working.
         if (pages.some((p) => p.slug === candidate.slug || Object.values(populatedSlugs(p)).includes(candidate.slug))) {
-          return res.status(404).sendFile(path.join(distPath, "index.html"));
+          return res.status(404).sendFile(appShellPath());
         }
       } catch (error) {
         console.error("custom page render", urlPath, error);
@@ -479,7 +481,9 @@ if (serveFrontend && existsSync(distPath)) {
     if (!path.extname(urlPath)) {
       const knownClientRoute = /^\/(?:(?:en|de)\/)?(?:blog\/[a-z0-9-]+|(?:yardim|medyada-biz|deneyim))\/?$/i.test(urlPath)
         || /^\/(?:(?:en|de)\/)?$/.test(urlPath);
-      const file = path.join(distPath, "index.html");
+      // dist/index.html is the prerendered Turkish homepage; other routes get
+      // the clean shell so they never carry the homepage's title/canonical.
+      const file = appShellPath();
       return knownClientRoute ? res.sendFile(file) : res.status(404).sendFile(file);
     }
 

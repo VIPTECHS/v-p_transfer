@@ -1,6 +1,11 @@
 FROM node:22-alpine AS base
 WORKDIR /app
 
+# System Chromium for the build-time prerender of the localized home pages.
+# Only the build stage needs it; the production image stays slim.
+RUN apk add --no-cache chromium nss freetype harfbuzz ttf-freefont font-noto
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+
 # Install dependencies
 COPY package.json package-lock.json ./
 COPY server/prisma ./server/prisma/
@@ -10,7 +15,7 @@ RUN npx prisma generate --schema=server/prisma/schema.prisma
 
 # Build frontend
 COPY . .
-RUN npm run build:novsg
+RUN npm run build:docker
 
 # Production image
 FROM node:22-alpine AS production

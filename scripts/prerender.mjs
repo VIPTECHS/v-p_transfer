@@ -15,6 +15,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, "..", "dist");
 const PORT = 5099;
 
+// --client-routes: only snapshot routes the server would otherwise answer with
+// the bare SPA shell (localized homes, blog, deneyim, help pages). Landing and
+// custom pages are rendered from the database by the server, so they are left
+// alone, and sitemap/robots generation is skipped (the server builds those).
+const CLIENT_ROUTES_ONLY = process.argv.includes("--client-routes");
+const CLIENT_ROUTE_RE = /^\/(?:(?:tr|en|de)\/)?(?:(?:blog\/[a-z0-9-]+|yardim|medyada-biz|deneyim)\/?)?$/i;
+
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
@@ -108,12 +115,16 @@ async function run() {
 
   const server = await startServer();
   const browser = await puppeteer.launch({
-    headless: "new",
+    headless: true,
     args: ["--no-sandbox", "--disable-setuid-sandbox"],
   });
 
+  const targets = CLIENT_ROUTES_ONLY
+    ? PRERENDER_TARGETS.filter((target) => CLIENT_ROUTE_RE.test(target.route))
+    : PRERENDER_TARGETS;
+
   try {
-    for (const target of PRERENDER_TARGETS) {
+    for (const target of targets) {
       const page = await browser.newPage();
       // Snapshots only need the rendered DOM. Blocking heavy media and remote
       // resources prevents map, video and font requests from stalling builds.
@@ -150,6 +161,8 @@ async function run() {
       console.log(`✓ prerendered ${target.route} → dist/${target.out}`);
       await page.close();
     }
+
+    if (CLIENT_ROUTES_ONLY) return;
 
     const sitemap = buildSitemapXml(PRERENDER_TARGETS);
     await writeFile(path.join(DIST, "sitemap.xml"), sitemap, "utf-8");
