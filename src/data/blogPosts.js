@@ -6,8 +6,8 @@ export const blogPosts = [
     slug: "dogru-araci-secmek",
     key: "b1",
     cover: "/images/cars/gls.png",
-    readTime: { tr: 6, en: 6 },
-    date: { tr: "Mayıs 2026", en: "May 2026" },
+    readTime: { tr: 6, en: 6, de: 6 },
+    date: { tr: "Mayıs 2026", en: "May 2026", de: "Mai 2026" },
     content: {
       tr: {
         title: "Havalimanı transferiniz için doğru aracı nasıl seçersiniz",
@@ -79,14 +79,49 @@ export const blogPosts = [
         ],
         conclusion: "Choosing the right vehicle class directly shapes the comfort of your journey. Clarify your passenger and luggage count, consider the purpose of your trip, and leave the rest to us.",
       },
+      de: {
+        title: "So wählen Sie das richtige Fahrzeug für Ihren Flughafentransfer",
+        excerpt: "Von der Limousine bis zum Sprinter — ein praktischer Leitfaden, um Fahrzeugklasse, Passagiere und Gepäck richtig abzustimmen.",
+        lead: "Das richtige Fahrzeug ist die Grundlage für einen komfortablen Transfer. Die falsche Klasse bedeutet eine beengte Fahrt oder unnötige Kosten. In diesem Leitfaden zeigen wir Ihnen, wie Sie das ideale Fahrzeug nach Passagierzahl, Gepäck und Reisezweck auswählen.",
+        sections: [
+          {
+            heading: "Beginnen Sie mit zwei Fragen",
+            paragraphs: [
+              "Klären Sie vor der Fahrzeugwahl zwei Punkte: Wie viele Personen reisen, und wie viele Gepäckstücke haben Sie insgesamt? Diese beiden Zahlen bestimmen weitgehend die passende Fahrzeugklasse.",
+              "Denken Sie daran: Der Gepäckraum ist genauso wichtig wie die Sitzplatzzahl. Eine vierköpfige Gruppe mit großen Koffern passt nicht unbedingt bequem in eine viersitzige Limousine.",
+            ],
+          },
+          {
+            heading: "Limousine: für Paare und Geschäftsreisen",
+            paragraphs: [
+              "Unsere Mercedes E-Klasse und S-Klasse sind die ideale Wahl für ein bis zwei Passagiere. Mit ruhigen, eleganten und komfortablen Innenräumen hinterlassen sie auf dem Weg zum Meeting oder zu einem besonderen Abendessen den perfekten Eindruck.",
+              "Die E-Klasse bietet ausgewogenen Komfort für alltägliche Transfers, während S-Klasse und Maybach für prominente Gäste, VIP-Empfänge und besondere Anlässe gedacht sind.",
+            ],
+          },
+          {
+            heading: "V-Klasse & Sprinter: für Familien und Gruppen",
+            paragraphs: [
+              "Für eine große Familie, eine Gruppe von Freunden oder ein Firmenteam bieten unsere Mercedes V-Klasse (Vito) Fahrzeuge viel Innenraum und reichlich Gepäckplatz für bis zu 6 Passagiere.",
+              "Für größere Gruppen befördern unsere Sprinter bequem 9 bis 16 Passagiere. Sie sind die sicherste Wahl für Flughafentransfers mit viel Gepäck — alle Reisenden und alle Koffer finden mühelos Platz.",
+            ],
+          },
+          {
+            heading: "Unsicher? Fragen Sie einfach",
+            paragraphs: [
+              "Wenn Sie nicht sicher sind, welche Klasse zu Ihnen passt, empfiehlt Ihnen unser Buchungsteam kostenlos das ideale Fahrzeug nach Passagierzahl, Gepäck und Komfortwünschen. Über WhatsApp erhalten Sie innerhalb weniger Minuten eine klare Empfehlung.",
+            ],
+          },
+        ],
+        conclusion: "Die richtige Fahrzeugklasse bestimmt direkt den Komfort Ihrer Reise. Klären Sie Passagier- und Gepäckzahl, bedenken Sie den Zweck Ihrer Reise — den Rest übernehmen wir.",
+      },
     },
   },
   {
     slug: "istanbul-havalimani-transferleri",
     key: "b2",
     cover: "/images/blog/istanbul-airport.jpg",
-    readTime: { tr: 7, en: 7 },
-    date: { tr: "Nisan 2026", en: "April 2026" },
+    readTime: { tr: 7, en: 7, de: 7 },
+    date: { tr: "Nisan 2026", en: "April 2026", de: "April 2026" },
     content: {
       tr: {
         title: "İstanbul havalimanı transferleri: varışta neler beklemelisiniz",
@@ -158,14 +193,49 @@ export const blogPosts = [
         ],
         conclusion: "Your arrival in Istanbul should be the most stress-free moment of your journey. With flight tracking, a name-sign welcome, complimentary waiting and a fixed price, we handle every detail from arrival to destination.",
       },
+      de: {
+        title: "Flughafentransfers in Istanbul: Was Sie bei der Ankunft erwartet",
+        excerpt: "Meet & Greet, Wartezeiten und Festpreise für Ankünfte an IST und SAW erklärt.",
+        lead: "Mit zwei großen Flughäfen ist Istanbul eines der verkehrsreichsten Drehkreuze der Welt. Hier erfahren Sie, was Sie für einen reibungslosen, luxuriösen Empfang am Flughafen Istanbul (IST) und in Sabiha Gökçen (SAW) erwartet.",
+        sections: [
+          {
+            heading: "Vor der Landung: Wir verfolgen Ihren Flug",
+            paragraphs: [
+              "Ab dem Moment Ihrer Buchung überwachen wir Ihren Flug in Echtzeit. Landet Ihre Maschine früher oder später, passt sich Ihr Chauffeur entsprechend an — Sie müssen nichts neu planen.",
+              "So wartet Ihr Chauffeur bereits am Flughafen, sobald Sie aus dem Flugzeug steigen.",
+            ],
+          },
+          {
+            heading: "Meet & Greet: ein Namensschild wartet auf Sie",
+            paragraphs: [
+              "Nach der Gepäckausgabe treffen Sie Ihren professionellen Chauffeur mit Namensschild in der Ankunftshalle. Keine Zeitverschwendung bei der Suche nach einem Fahrzeug im vollen Terminal.",
+              "Ihr Chauffeur hilft mit dem Gepäck und begleitet Sie direkt zu Ihrem Fahrzeug.",
+            ],
+          },
+          {
+            heading: "Wartezeit: 60 Minuten kostenlos",
+            paragraphs: [
+              "Bei Flughafenabholungen erhalten Sie ab der Landung 60 Minuten kostenlose Wartezeit. Auch wenn Passkontrolle oder Gepäckausgabe länger dauern, müssen Sie sich nicht beeilen.",
+            ],
+          },
+          {
+            heading: "IST oder SAW? An beiden derselbe Standard",
+            paragraphs: [
+              "Ob Sie am Flughafen Istanbul (IST) auf der europäischen Seite oder in Sabiha Gökçen (SAW) auf der anatolischen Seite landen — wir bieten denselben professionellen Empfang, denselben Festpreis und denselben Fahrzeugstandard.",
+              "Auch wenn die Entfernung ins Stadtzentrum bei beiden Flughäfen unterschiedlich ist, steht Ihr Preis bei der Buchung fest — keine Zuschläge für Verkehr oder Strecke.",
+            ],
+          },
+        ],
+        conclusion: "Ihre Ankunft in Istanbul sollte der entspannteste Moment Ihrer Reise sein. Mit Flugverfolgung, Empfang mit Namensschild, kostenloser Wartezeit und Festpreis kümmern wir uns um jedes Detail von der Ankunft bis zum Ziel.",
+      },
     },
   },
   {
     slug: "kurumsal-seyahat-soforlu-hizmet",
     key: "b3",
     cover: "/images/blog/corporate-travel.jpg",
-    readTime: { tr: 6, en: 6 },
-    date: { tr: "Mart 2026", en: "March 2026" },
+    readTime: { tr: 6, en: 6, de: 6 },
+    date: { tr: "Mart 2026", en: "March 2026", de: "März 2026" },
     content: {
       tr: {
         title: "Kurumsal seyahat: neden önceden rezerve edilmiş şoförler kazanır",
@@ -236,6 +306,41 @@ export const blogPosts = [
           },
         ],
         conclusion: "In corporate travel, pre-booked chauffeur service brings together reliability, discretion and simplified billing. Focus on your business and leave the transport to us.",
+      },
+      de: {
+        title: "Geschäftsreisen: Warum vorgebuchte Chauffeure überzeugen",
+        excerpt: "Zuverlässigkeit, Diskretion und Sammelrechnung für Geschäftsreisende weltweit.",
+        lead: "Im Geschäftsleben ist Zeit das wertvollste Gut. Ein vorgebuchter Chauffeurservice bietet weit mehr als ein spontan herbeigerufenes Taxi — er steht für Vertrauen, Effizienz und Reputation auf Geschäftsreisen. Hier erfahren Sie, warum.",
+        sections: [
+          {
+            heading: "Zuverlässigkeit: Das Fahrzeug ist immer bereit",
+            paragraphs: [
+              "Wenn Sie ein wichtiges Meeting oder einen Flug erreichen müssen, können Sie sich die Unsicherheit einer spontanen Fahrzeugsuche nicht leisten. Ein vorgebuchter Chauffeur steht zur geplanten Zeit am geplanten Ort bereit.",
+              "Dank Flugverfolgung und flexibler Wartezeiten werden selbst Verspätungen für Sie geregelt.",
+            ],
+          },
+          {
+            heading: "Diskretion und Professionalität",
+            paragraphs: [
+              "Unsere professionellen Chauffeure kennen die Diskretionsansprüche von Geschäftsgästen. Ihr Fahrzeug wird zum ruhigen Büro unterwegs; Ihre Telefonate und Unterlagen bleiben vertraulich.",
+              "Uniformierte, erfahrene Chauffeure spiegeln den Ruf Ihrer Marke wider — beim Empfang wichtiger Kunden macht das den Unterschied.",
+            ],
+          },
+          {
+            heading: "Sammelrechnung",
+            paragraphs: [
+              "Bei vielen Mitarbeitenden und häufigen Reisen ist es mühsam, jede Fahrt einzeln nachzuverfolgen. Mit Ihrem Firmenkonto werden alle Transfers in einer übersichtlichen Rechnung zusammengefasst.",
+              "Das vereinfacht Ihre Buchhaltung und schafft volle Transparenz über Ihre Ausgaben.",
+            ],
+          },
+          {
+            heading: "Ein einziger Ansprechpartner",
+            paragraphs: [
+              "Bei Reisen über mehrere Städte, mit mehreren Stopps oder in Gruppen plant und koordiniert unser 24/7-Team Ihre gesamte Route. Sie steuern die ganze Reise über einen einzigen Ansprechpartner.",
+            ],
+          },
+        ],
+        conclusion: "Auf Geschäftsreisen vereint ein vorgebuchter Chauffeurservice Zuverlässigkeit, Diskretion und vereinfachte Abrechnung. Konzentrieren Sie sich auf Ihr Geschäft — den Transport übernehmen wir.",
       },
     },
   },

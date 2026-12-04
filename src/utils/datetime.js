@@ -30,6 +30,7 @@ export function fromPickupISO(value) {
 import { resolveIntlLocale } from "../i18n/locale";
 
 export function formatPickupDisplay(date, locale = "en") {
+  const valid = date instanceof Date && !Number.isNaN(date.getTime()) ? date : defaultPickupDate();
   return new Intl.DateTimeFormat(resolveIntlLocale(locale), {
     weekday: "short",
     day: "numeric",
@@ -37,7 +38,7 @@ export function formatPickupDisplay(date, locale = "en") {
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-  }).format(date);
+  }).format(valid);
 }
 
 export function formatPickupDateDisplay(date, locale = "en") {

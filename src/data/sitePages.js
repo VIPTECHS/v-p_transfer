@@ -520,6 +520,7 @@ const baseSitePages = [
     content: {
       en: {
         title: "Istanbul Airport Transfer Compared: VIP Transfer vs Taxi vs Havaist vs Uber",
+        seoTitle: "IST Transfer: VIP vs Taxi vs Havaist vs Uber",
         intro:
           "Four ways to get from Istanbul Airport (IST) or Sabiha Gökçen (SAW) into the city — how a pre-booked VIP transfer, a yellow taxi, the Havaist shuttle bus and Uber differ on price certainty, comfort, luggage and waiting.",
         sections: [
@@ -584,6 +585,7 @@ const baseSitePages = [
       },
       tr: {
         title: "İstanbul Havalimanı Transferi Karşılaştırması: VIP Transfer, Taksi, Havaist ve Uber",
+        seoTitle: "VIP, Taksi, Havaist, Uber Karşılaştırması",
         intro:
           "İstanbul Havalimanı (IST) veya Sabiha Gökçen'den (SAW) şehre ulaşmanın dört yolu: önceden rezerve edilen VIP transfer, sarı taksi, Havaist servisi ve Uber; fiyat güvencesi, konfor, bagaj ve bekleme açısından nasıl farklılaşır?",
         sections: [
@@ -648,6 +650,7 @@ const baseSitePages = [
       },
       de: {
         title: "Istanbul Flughafentransfer im Vergleich: VIP-Transfer, Taxi, Havaist und Uber",
+        seoTitle: "Istanbul Flughafen: VIP, Taxi, Havaist, Uber",
         intro:
           "Vier Wege vom Flughafen Istanbul (IST) oder Sabiha Gökçen (SAW) in die Stadt — wie sich vorgebuchter VIP-Transfer, gelbes Taxi, Havaist-Shuttlebus und Uber bei Preissicherheit, Komfort, Gepäck und Wartezeit unterscheiden.",
         sections: [
@@ -718,6 +721,7 @@ const baseSitePages = [
     content: {
       en: {
         title: "Istanbul Airport (IST) vs Sabiha Gökçen (SAW): Which Airport and Which Transfer?",
+        seoTitle: "Istanbul Airport vs Sabiha Gökçen Guide",
         intro:
           "Istanbul has two international airports on opposite sides of the Bosphorus. Where you land changes your transfer time, the bridges you cross and the best way into the city.",
         sections: [
@@ -757,6 +761,7 @@ const baseSitePages = [
       },
       tr: {
         title: "İstanbul Havalimanı (IST) mı, Sabiha Gökçen (SAW) mı? Hangi Havalimanı, Hangi Transfer?",
+        seoTitle: "IST mi SAW mı? İstanbul Havalimanı Rehberi",
         intro:
           "İstanbul'un Boğaz'ın iki yakasında birer uluslararası havalimanı var. İndiğiniz havalimanı transfer süresini, geçeceğiniz köprüleri ve şehre en iyi ulaşım şeklini değiştirir.",
         sections: [
@@ -796,6 +801,7 @@ const baseSitePages = [
       },
       de: {
         title: "Flughafen Istanbul (IST) oder Sabiha Gökçen (SAW): Welcher Flughafen, welcher Transfer?",
+        seoTitle: "Istanbul IST oder Sabiha Gökçen SAW: Guide",
         intro:
           "Istanbul hat zwei internationale Flughäfen auf beiden Seiten des Bosporus. Wo Sie landen, bestimmt Transferzeit, Brückenquerung und den besten Weg in die Stadt.",
         sections: [

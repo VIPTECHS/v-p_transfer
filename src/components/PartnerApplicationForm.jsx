@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
+import { localizePath } from "../i18n/locale";
 import { submitPartnerApplication } from "../api/partnerApplications";
 
 export const PARTNER_APPLICATION_COPY = {
@@ -243,8 +244,8 @@ export default function PartnerApplicationForm() {
         <input name="privacyAccepted" type="checkbox" checked={values.privacyAccepted} onChange={update} required />
         <span>
           {copy.consentLead}{" "}
-          <a href="/privacy-policy" target="_blank" rel="noreferrer">{copy.privacy}</a>{" · "}
-          <a href="/terms-conditions" target="_blank" rel="noreferrer">{copy.terms}</a>
+          <a href={localizePath("/privacy-policy", lang)} target="_blank" rel="noreferrer">{copy.privacy}</a>{" · "}
+          <a href={localizePath("/terms-conditions", lang)} target="_blank" rel="noreferrer">{copy.terms}</a>
         </span>
       </label>
 

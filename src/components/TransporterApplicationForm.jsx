@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
+import { localizePath } from "../i18n/locale";
 import { submitTransporterApplication } from "../api/transporterApplications";
 
 const VEHICLE_KEYS = ["sedan", "business_sedan", "suv", "minivan_mpv", "vip_van", "minibus", "coach"];
@@ -215,7 +216,7 @@ export default function TransporterApplicationForm() {
       <div className="partner-application-honeypot" aria-hidden="true"><label>Fax<input name="fax" value={values.fax} onChange={update} tabIndex={-1} autoComplete="off" /></label></div>
       <label className="partner-application-consent">
         <input name="privacyAccepted" type="checkbox" checked={values.privacyAccepted} onChange={update} required />
-        <span>{copy.consent}{" "}<a href="/privacy-policy" target="_blank" rel="noreferrer">{copy.privacy}</a>{" · "}<a href="/terms-conditions" target="_blank" rel="noreferrer">{copy.terms}</a></span>
+        <span>{copy.consent}{" "}<a href={localizePath("/privacy-policy", lang)} target="_blank" rel="noreferrer">{copy.privacy}</a>{" · "}<a href={localizePath("/terms-conditions", lang)} target="_blank" rel="noreferrer">{copy.terms}</a></span>
       </label>
       {error && <p className="partner-application-error" role="alert">{error}</p>}
       <button className="btn btn-gold partner-application-submit" type="submit" disabled={pending}>{pending ? copy.sending : copy.submit}</button>

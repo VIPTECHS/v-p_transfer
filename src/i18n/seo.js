@@ -132,7 +132,7 @@ export function applySitePageSeo(slug, lang) {
   if (!c) return;
   const pathFor = (l) => (l === "tr" ? `/${slug}` : `/${l}/${slug}`);
   applyPageSeo({
-    title: `${c.title} | VIP Transfer`,
+    title: `${c.seoTitle || c.title} | VIP Transfer`,
     description: c.intro,
     canonical: absoluteUrl(pathFor(lang)),
     alternates: buildAlternates(pathFor),

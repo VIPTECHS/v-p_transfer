@@ -14,6 +14,7 @@ import TransporterApplicationPage from "./components/TransporterApplicationPage"
 import { getLandingPage } from "./data/landingPages";
 import { getSitePage } from "./data/sitePages";
 import { LANG_PREFIX_RE } from "./i18n/locale";
+import { fromPickupISO, toPickupISO } from "./utils/datetime";
 import { useI18n } from "./i18n/I18nContext";
 import { applyHomeSeo } from "./i18n/seo";
 import ReferenceHome from "./components/ReferenceHome";
@@ -84,7 +85,9 @@ function parseBookingFromUrl() {
   }
   const roundTrip = params.get("roundTrip");
   if (roundTrip === "1" || roundTrip === "true") data.roundTrip = true;
-  if (params.get("pickupAt")) data.pickupAt = params.get("pickupAt");
+  // Links from other sites may omit or garble pickupAt; an invalid date used to
+  // crash the booking summary and leave a blank page.
+  data.pickupAt = toPickupISO(fromPickupISO(params.get("pickupAt")));
   if (params.get("from")) data.from = params.get("from");
   if (params.get("to")) data.to = params.get("to");
   if (params.get("durationHours")) {

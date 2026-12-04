@@ -1,4 +1,5 @@
 import { useI18n } from "../../i18n/I18nContext";
+import { localizePath } from "../../i18n/locale";
 import { formatPickupDisplay } from "../../utils/datetime";
 import { fleetItems } from "../../data/content";
 
@@ -33,9 +34,9 @@ export default function Checkout({ state, dispatch, onEdit, onSubmit, status, me
           />
           <span>
             {t("wizard.termsPrefix")}{" "}
-            <a href="/terms-conditions" target="_blank" rel="noopener">{t("wizard.termsOfService")}</a>
+            <a href={localizePath("/terms-conditions", lang)} target="_blank" rel="noopener">{t("wizard.termsOfService")}</a>
             {" "}{t("wizard.and")}{" "}
-            <a href="/privacy-policy" target="_blank" rel="noopener">{t("wizard.privacyPolicy")}</a>
+            <a href={localizePath("/privacy-policy", lang)} target="_blank" rel="noopener">{t("wizard.privacyPolicy")}</a>
           </span>
         </label>
 

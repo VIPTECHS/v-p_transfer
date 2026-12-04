@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getSitePage } from "../data/sitePages";
 import { WHATSAPP_URL } from "../data/content";
 import { useI18n } from "../i18n/I18nContext";
+import { localizePath } from "../i18n/locale";
 import { fetchPublicPolicyContent } from "../api/pages";
 import {
   absoluteUrl,
@@ -139,8 +140,8 @@ export default function SitePage({ slug, navigate }) {
               <p>{c.sections.at(-1)?.paragraphs?.[0]}</p>
               <a
                 className="btn btn-gold"
-                href="/partner-application"
-                onClick={(event) => { event.preventDefault(); navigate("/partner-application"); }}
+                href={localizePath("/partner-application", lang)}
+                onClick={(event) => { event.preventDefault(); navigate(localizePath("/partner-application", lang)); }}
               >
                 {t("footer.partner.cta")}
               </a>
