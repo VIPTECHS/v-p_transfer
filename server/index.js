@@ -482,7 +482,7 @@ if (serveFrontend && existsSync(distPath)) {
     // Client-only routes + home keep returning 200; anything else is a real
     // 404 (the SPA shell still boots so the user sees the in-app 404 view).
     if (!path.extname(urlPath)) {
-      const knownClientRoute = /^\/(?:(?:en|de)\/)?(?:blog\/[a-z0-9-]+|(?:yardim|medyada-biz|deneyim|partner-application|transporter-application))\/?$/i.test(urlPath)
+      const knownClientRoute = /^\/(?:(?:en|de)\/)?(?:blog\/[a-z0-9-]+|(?:yardim|medyada-biz|deneyim|partner-application|transporter-application|contact|account-deletion))\/?$/i.test(urlPath)
         || /^\/(?:(?:en|de)\/)?$/.test(urlPath);
       // dist/index.html is the prerendered Turkish homepage; other routes get
       // the clean shell so they never carry the homepage's title/canonical.

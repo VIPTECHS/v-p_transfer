@@ -389,6 +389,7 @@ export default {
           cancel: "Stornierungsbedingungen",
           privacy: "Datenschutz",
           terms: "Nutzungsbedingungen",
+          deleteAccount: "Konto löschen",
         },
       },
       contact: {

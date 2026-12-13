@@ -11,6 +11,8 @@ import FAQPage from "./components/FAQPage";
 import ExperiencePage from "./components/ExperiencePage";
 import PartnerApplicationPage from "./components/PartnerApplicationPage";
 import TransporterApplicationPage from "./components/TransporterApplicationPage";
+import ContactPage, { CONTACT_PATH } from "./components/ContactPage";
+import AccountDeletionPage, { ACCOUNT_DELETION_PATH } from "./components/AccountDeletionPage";
 import { getLandingPage } from "./data/landingPages";
 import { getSitePage } from "./data/sitePages";
 import { LANG_PREFIX_RE } from "./i18n/locale";
@@ -45,6 +47,9 @@ function parseRoute(pathname) {
 
   if (clean === "/partner-application") return { type: "partner-application" };
   if (clean === "/transporter-application") return { type: "transporter-application" };
+
+  if (clean === CONTACT_PATH || clean === `${CONTACT_PATH}/`) return { type: "contact" };
+  if (clean === ACCOUNT_DELETION_PATH || clean === `${ACCOUNT_DELETION_PATH}/`) return { type: "account-deletion" };
 
   const landing = getLandingPage(slug);
   if (landing) return { type: "landing", page: landing };
@@ -172,6 +177,18 @@ export default function App() {
       <div id="top">
         <Header isHome={false} navigate={navigate} onBook={startBooking} />
         <LandingPage page={route.page} onSearch={setBookingData} />
+        <Footer navigate={navigate} />
+        <WhatsAppCTA />
+      </div>
+    );
+  }
+
+  if (route.type === "contact" || route.type === "account-deletion") {
+    const RoutePage = route.type === "contact" ? ContactPage : AccountDeletionPage;
+    return (
+      <div id="top">
+        <Header isHome={false} navigate={navigate} onBook={startBooking} />
+        <RoutePage navigate={navigate} />
         <Footer navigate={navigate} />
         <WhatsAppCTA />
       </div>

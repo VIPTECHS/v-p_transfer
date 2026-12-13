@@ -20,7 +20,7 @@ const COLUMN_LINKS = {
     { key: "accounts", href: "/corporate-accounts", type: "page" },
     { key: "blog", href: "#blog", type: "hash" },
     { key: "partners", href: "/travel-partners", type: "page" },
-    { key: "contact", href: "#contact", type: "hash" },
+    { key: "contact", href: "/contact", type: "page" },
   ],
   support: [
     { key: "faq", href: "/yardim", type: "page" },
@@ -29,6 +29,7 @@ const COLUMN_LINKS = {
     { key: "cancel", href: "/cancellation-policy", type: "page" },
     { key: "privacy", href: "/privacy-policy", type: "page" },
     { key: "terms", href: "/terms-conditions", type: "page" },
+    { key: "deleteAccount", href: "/account-deletion", type: "page" },
   ],
 };
 

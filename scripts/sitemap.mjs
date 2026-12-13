@@ -14,6 +14,11 @@ export const PRERENDER_TARGETS = [
   { route: "/deneyim", lang: "tr", out: "deneyim/index.html" },
   { route: "/en/deneyim", lang: "en", out: "en/deneyim/index.html" },
   { route: "/de/deneyim", lang: "de", out: "de/deneyim/index.html" },
+  ...["contact", "account-deletion"].flatMap((slug) => [
+    { route: `/${slug}`, lang: "tr", out: `${slug}/index.html` },
+    { route: `/en/${slug}`, lang: "en", out: `en/${slug}/index.html` },
+    { route: `/de/${slug}`, lang: "de", out: `de/${slug}/index.html` },
+  ]),
   ...blogPosts.flatMap((post) => [
     { route: `/blog/${post.slug}`, lang: "tr", out: `blog/${post.slug}/index.html` },
     { route: `/en/blog/${post.slug}`, lang: "en", out: `en/blog/${post.slug}/index.html` },

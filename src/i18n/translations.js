@@ -398,6 +398,7 @@ export const translations = {
             cancel: "Cancellation Policy",
             privacy: "Privacy Policy",
             terms: "Terms of Service",
+            deleteAccount: "Delete Account",
           },
         },
         contact: {
@@ -886,6 +887,7 @@ export const translations = {
             cancel: "İptal Koşulları",
             privacy: "Gizlilik Politikası",
             terms: "Hizmet Koşulları",
+            deleteAccount: "Hesap Silme",
           },
         },
         contact: {
